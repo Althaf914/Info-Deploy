@@ -1,0 +1,274 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+             #loadingBar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width: 100%;
+                 height: 600px;
+                 background-color:rgba(200,200,200,0.8);
+                 -webkit-transition: all 0.5s ease;
+                 -moz-transition: all 0.5s ease;
+                 -ms-transition: all 0.5s ease;
+                 -o-transition: all 0.5s ease;
+                 transition: all 0.5s ease;
+                 opacity:1;
+             }
+
+             #bar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width:20px;
+                 height:20px;
+                 margin:auto auto auto auto;
+                 border-radius:11px;
+                 border:2px solid rgba(30,30,30,0.05);
+                 background: rgb(0, 173, 246); /* Old browsers */
+                 box-shadow: 2px 0px 4px rgba(0,0,0,0.4);
+             }
+
+             #border {
+                 position:absolute;
+                 top:10px;
+                 left:10px;
+                 width:500px;
+                 height:23px;
+                 margin:auto auto auto auto;
+                 box-shadow: 0px 0px 4px rgba(0,0,0,0.2);
+                 border-radius:10px;
+             }
+
+             #text {
+                 position:absolute;
+                 top:8px;
+                 left:530px;
+                 width:30px;
+                 height:50px;
+                 margin:auto auto auto auto;
+                 font-size:22px;
+                 color: #000000;
+             }
+
+             div.outerBorder {
+                 position:relative;
+                 top:400px;
+                 width:600px;
+                 height:44px;
+                 margin:auto auto auto auto;
+                 border:8px solid rgba(0,0,0,0.1);
+                 background: rgb(252,252,252); /* Old browsers */
+                 background: -moz-linear-gradient(top,  rgba(252,252,252,1) 0%, rgba(237,237,237,1) 100%); /* FF3.6+ */
+                 background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(252,252,252,1)), color-stop(100%,rgba(237,237,237,1))); /* Chrome,Safari4+ */
+                 background: -webkit-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Chrome10+,Safari5.1+ */
+                 background: -o-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Opera 11.10+ */
+                 background: -ms-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* IE10+ */
+                 background: linear-gradient(to bottom,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* W3C */
+                 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fcfcfc', endColorstr='#ededed',GradientType=0 ); /* IE6-9 */
+                 border-radius:72px;
+                 box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+             }
+             
+
+             
+             #config {
+                 float: left;
+                 width: 400px;
+                 height: 600px;
+             }
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+            <div id="loadingBar">
+              <div class="outerBorder">
+                <div id="text">0%</div>
+                <div id="border">
+                  <div id="bar"></div>
+                </div>
+              </div>
+            </div>
+        
+        
+            <div id="config"></div>
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#CD63D6", "id": "Best Shows", "label": "Best Shows", "shape": "dot"}, {"color": "#CD63D6", "id": "Netflix", "label": "Netflix", "shape": "dot"}, {"color": "#48CCF5", "id": "Thousands", "label": "Thousands", "shape": "dot"}, {"color": "#48CCF5", "id": "Proud Boyssponsored Event", "label": "Proud Boyssponsored Event", "shape": "dot"}, {"color": "#3A25FF", "id": "Netanyahu", "label": "Netanyahu", "shape": "dot"}, {"color": "#3A25FF", "id": "Solid Lead Israeli Elections", "label": "Solid Lead Israeli Elections", "shape": "dot"}, {"color": "#3A25FF", "id": "Orbit Earth Times", "label": "Orbit Earth Times", "shape": "dot"}, {"color": "#3A25FF", "id": "Nearly Million Miles", "label": "Nearly Million Miles", "shape": "dot"}, {"color": "#3A25FF", "id": "Moscow", "label": "Moscow", "shape": "dot"}, {"color": "#3A25FF", "id": "War", "label": "War", "shape": "dot"}, {"color": "#3A25FF", "id": "Fiona Barrels", "label": "Fiona Barrels", "shape": "dot"}, {"color": "#3A25FF", "id": "Curfew", "label": "Curfew", "shape": "dot"}, {"color": "#48CCF5", "id": "Family American", "label": "Family American", "shape": "dot"}, {"color": "#3A25FF", "id": "Afghanistan", "label": "Afghanistan", "shape": "dot"}, {"color": "#3A25FF", "id": "Oneyear Anniversary", "label": "Oneyear Anniversary", "shape": "dot"}, {"color": "#48CCF5", "id": "Freed Taliban Prisoner Swap Mark", "label": "Freed Taliban Prisoner Swap Mark", "shape": "dot"}, {"color": "#D69927", "id": "First Wnba Title Chelsea Gray", "label": "First Wnba Title Chelsea Gray", "shape": "dot"}, {"color": "#D69927", "id": "Mvp Las Vegas", "label": "Mvp Las Vegas", "shape": "dot"}, {"color": "#0F92A9", "id": "Afghans", "label": "Afghans", "shape": "dot"}, {"color": "#0F92A9", "id": "Taliban", "label": "Taliban", "shape": "dot"}, {"color": "#480DD4", "id": "Kim Kardashians", "label": "Kim Kardashians", "shape": "dot"}, {"color": "#480DD4", "id": "Reality Star", "label": "Reality Star", "shape": "dot"}, {"color": "#0F92A9", "id": "Democrats", "label": "Democrats", "shape": "dot"}, {"color": "#0F92A9", "id": "Slated Face Former Cranston Mayor", "label": "Slated Face Former Cranston Mayor", "shape": "dot"}, {"color": "#0F92A9", "id": "Nod Jfk Joe Biden", "label": "Nod Jfk Joe Biden", "shape": "dot"}, {"color": "#0F92A9", "id": "Moonshot Fight Cancer Biden Plans", "label": "Moonshot Fight Cancer Biden Plans", "shape": "dot"}, {"color": "#67B291", "id": "Ani Liu", "label": "Ani Liu", "shape": "dot"}, {"color": "#67B291", "id": "Art Science Researchbased Artist", "label": "Art Science Researchbased Artist", "shape": "dot"}, {"color": "#480DD4", "id": "Harry Styles", "label": "Harry Styles", "shape": "dot"}, {"color": "#480DD4", "id": "Tribute", "label": "Tribute", "shape": "dot"}, {"color": "#3A25FF", "id": "Iranianmanufactured Drones", "label": "Iranianmanufactured Drones", "shape": "dot"}, {"color": "#3A25FF", "id": "Ukraine", "label": "Ukraine", "shape": "dot"}, {"color": "#33533D", "id": "Fuel Leak", "label": "Fuel Leak", "shape": "dot"}, {"color": "#33533D", "id": "Nasas", "label": "Nasas", "shape": "dot"}, {"color": "#48CCF5", "id": "Nasa", "label": "Nasa", "shape": "dot"}, {"color": "#48CCF5", "id": "Late Countdown", "label": "Late Countdown", "shape": "dot"}, {"color": "#48CCF5", "id": "Images", "label": "Images", "shape": "dot"}, {"color": "#480DD4", "id": "Republicans", "label": "Republicans", "shape": "dot"}, {"color": "#0F92A9", "id": "Trumps", "label": "Trumps", "shape": "dot"}, {"color": "#0F92A9", "id": "Control November Election", "label": "Control November Election", "shape": "dot"}, {"color": "#0F92A9", "id": "Sour Aid", "label": "Sour Aid", "shape": "dot"}, {"color": "#480DD4", "id": "Civility Strip", "label": "Civility Strip", "shape": "dot"}, {"color": "#480DD4", "id": "Civil Rights", "label": "Civil Rights", "shape": "dot"}, {"color": "#480DD4", "id": "Yung Gravy", "label": "Yung Gravy", "shape": "dot"}, {"color": "#480DD4", "id": "Addison Raes", "label": "Addison Raes", "shape": "dot"}, {"color": "#3A25FF", "id": "Months", "label": "Months", "shape": "dot"}, {"color": "#3A25FF", "id": "Flooring Weaponsgrade Titanium Russian Corporations", "label": "Flooring Weaponsgrade Titanium Russian Corporations", "shape": "dot"}, {"color": "#0F92A9", "id": "Supreme Court", "label": "Supreme Court", "shape": "dot"}, {"color": "#0F92A9", "id": "Roe", "label": "Roe", "shape": "dot"}, {"color": "#0F92A9", "id": "Nation Core Plans", "label": "Nation Core Plans", "shape": "dot"}, {"color": "#0F92A9", "id": "Markwayne Mullin", "label": "Markwayne Mullin", "shape": "dot"}, {"color": "#0F92A9", "id": "Oklahoma Republican Primary Succeed Gop", "label": "Oklahoma Republican Primary Succeed Gop", "shape": "dot"}, {"color": "#0F92A9", "id": "Supporter", "label": "Supporter", "shape": "dot"}, {"color": "#0F92A9", "id": "Irs", "label": "Irs", "shape": "dot"}, {"color": "#0F92A9", "id": "Safety Review", "label": "Safety Review", "shape": "dot"}, {"color": "#480DD4", "id": "Andrew Garfield", "label": "Andrew Garfield", "shape": "dot"}, {"color": "#480DD4", "id": "Method", "label": "Method", "shape": "dot"}, {"color": "#48CCF5", "id": "Russia", "label": "Russia", "shape": "dot"}, {"color": "#3A25FF", "id": "War Russian Invasion Ukraine", "label": "War Russian Invasion Ukraine", "shape": "dot"}, {"color": "#48CCF5", "id": "Cnn", "label": "Cnn", "shape": "dot"}, {"color": "#3A25FF", "id": "Police File", "label": "Police File", "shape": "dot"}, {"color": "#3A25FF", "id": "Khan", "label": "Khan", "shape": "dot"}, {"color": "#0F92A9", "id": "Mitch Mcconnell", "label": "Mitch Mcconnell", "shape": "dot"}, {"color": "#0F92A9", "id": "Forecast Gop", "label": "Forecast Gop", "shape": "dot"}, {"color": "#8E2A1C", "id": "Trump Org Cfo", "label": "Trump Org Cfo", "shape": "dot"}, {"color": "#8E2A1C", "id": "Guilty Testify Company", "label": "Guilty Testify Company", "shape": "dot"}, {"color": "#8E2A1C", "id": "Allen Weisselberg", "label": "Allen Weisselberg", "shape": "dot"}, {"color": "#0F92A9", "id": "Nba", "label": "Nba", "shape": "dot"}, {"color": "#0F92A9", "id": "Election Day Games Effort Increase", "label": "Election Day Games Effort Increase", "shape": "dot"}, {"color": "#0F92A9", "id": "Living States Strict Voter Suppression", "label": "Living States Strict Voter Suppression", "shape": "dot"}, {"color": "#3A25FF", "id": "Iran", "label": "Iran", "shape": "dot"}, {"color": "#3A25FF", "id": "Involvement Justifies", "label": "Involvement Justifies", "shape": "dot"}, {"color": "#0F92A9", "id": "Whose Interests", "label": "Whose Interests", "shape": "dot"}, {"color": "#0F92A9", "id": "Congress", "label": "Congress", "shape": "dot"}, {"color": "#826D6A", "id": "Shocking Fish Dieoff", "label": "Shocking Fish Dieoff", "shape": "dot"}, {"color": "#826D6A", "id": "Poland", "label": "Poland", "shape": "dot"}, {"color": "#48CCF5", "id": "New York Citys Wastewater Weeks", "label": "New York Citys Wastewater Weeks", "shape": "dot"}, {"color": "#48CCF5", "id": "North City", "label": "North City", "shape": "dot"}, {"color": "#0F92A9", "id": "Joe Biden", "label": "Joe Biden", "shape": "dot"}, {"color": "#0F92A9", "id": "Mount Doubts", "label": "Mount Doubts", "shape": "dot"}, {"color": "#0F92A9", "id": "Program", "label": "Program", "shape": "dot"}, {"color": "#0F92A9", "id": "First Day Office", "label": "First Day Office", "shape": "dot"}, {"color": "#480DD4", "id": "Jayzs American Gangster Album American", "label": "Jayzs American Gangster Album American", "shape": "dot"}, {"color": "#480DD4", "id": "Jimmy Fallon", "label": "Jimmy Fallon", "shape": "dot"}, {"color": "#480DD4", "id": "Jayz Poem", "label": "Jayz Poem", "shape": "dot"}, {"color": "#480DD4", "id": "Films Companion Album", "label": "Films Companion Album", "shape": "dot"}, {"color": "#48CCF5", "id": "Eastern Kentucky", "label": "Eastern Kentucky", "shape": "dot"}, {"color": "#48CCF5", "id": "Storms", "label": "Storms", "shape": "dot"}, {"color": "#67B291", "id": "Hbo Max", "label": "Hbo Max", "shape": "dot"}, {"color": "#67B291", "id": "Viewers", "label": "Viewers", "shape": "dot"}, {"color": "#67B291", "id": "Subscribers", "label": "Subscribers", "shape": "dot"}, {"color": "#0F92A9", "id": "Paul Pelosi", "label": "Paul Pelosi", "shape": "dot"}, {"color": "#0F92A9", "id": "Guilty Dui Charges", "label": "Guilty Dui Charges", "shape": "dot"}, {"color": "#480DD4", "id": "Lorne Michaels", "label": "Lorne Michaels", "shape": "dot"}, {"color": "#480DD4", "id": "Departure", "label": "Departure", "shape": "dot"}, {"color": "#480DD4", "id": "Beyonc", "label": "Beyonc", "shape": "dot"}, {"color": "#480DD4", "id": "Rare Glimpse Kids", "label": "Rare Glimpse Kids", "shape": "dot"}, {"color": "#3EFA5E", "id": "Chris Cuomo", "label": "Chris Cuomo", "shape": "dot"}, {"color": "#3EFA5E", "id": "Cable News", "label": "Cable News", "shape": "dot"}, {"color": "#480DD4", "id": "Customs Agent Demanding Season Return", "label": "Customs Agent Demanding Season Return", "shape": "dot"}, {"color": "#480DD4", "id": "Eddie Munson", "label": "Eddie Munson", "shape": "dot"}, {"color": "#D69927", "id": "Jackie Robinson Museum", "label": "Jackie Robinson Museum", "shape": "dot"}, {"color": "#48CCF5", "id": "Years", "label": "Years", "shape": "dot"}, {"color": "#0F92A9", "id": "Steve Bannon", "label": "Steve Bannon", "shape": "dot"}, {"color": "#0F92A9", "id": "Shock Troops", "label": "Shock Troops", "shape": "dot"}, {"color": "#0F92A9", "id": "Incendiary Rhetoric Nation Days Contempt", "label": "Incendiary Rhetoric Nation Days Contempt", "shape": "dot"}, {"color": "#480DD4", "id": "Mira Sorvino", "label": "Mira Sorvino", "shape": "dot"}, {"color": "#480DD4", "id": "Sweet Tribute Actor Dad Paul", "label": "Sweet Tribute Actor Dad Paul", "shape": "dot"}, {"color": "#0F92A9", "id": "Dr Caitlin Bernard", "label": "Dr Caitlin Bernard", "shape": "dot"}, {"color": "#0F92A9", "id": "Website Militant Antiabortion Group Ties", "label": "Website Militant Antiabortion Group Ties", "shape": "dot"}, {"color": "#480DD4", "id": "July Acclaimed Concert", "label": "July Acclaimed Concert", "shape": "dot"}, {"color": "#480DD4", "id": "New York", "label": "New York", "shape": "dot"}, {"color": "#0F92A9", "id": "Us Births", "label": "Us Births", "shape": "dot"}, {"color": "#0F92A9", "id": "Medicaid Statefederal Health Insurance Program", "label": "Medicaid Statefederal Health Insurance Program", "shape": "dot"}, {"color": "#0F92A9", "id": "Gop", "label": "Gop", "shape": "dot"}, {"color": "#0F92A9", "id": "New Jersey Roots", "label": "New Jersey Roots", "shape": "dot"}, {"color": "#0F92A9", "id": "Texas", "label": "Texas", "shape": "dot"}, {"color": "#0F92A9", "id": "Biden Administration", "label": "Biden Administration", "shape": "dot"}, {"color": "#0F92A9", "id": "Former President", "label": "Former President", "shape": "dot"}, {"color": "#0F92A9", "id": "Bombshell Testimony", "label": "Bombshell Testimony", "shape": "dot"}, {"color": "#48CCF5", "id": "Hundreds Families", "label": "Hundreds Families", "shape": "dot"}, {"color": "#480DD4", "id": "Dee Williams", "label": "Dee Williams", "shape": "dot"}, {"color": "#480DD4", "id": "Condolences Actors Family", "label": "Condolences Actors Family", "shape": "dot"}, {"color": "#48CCF5", "id": "Bradford Freeman", "label": "Bradford Freeman", "shape": "dot"}, {"color": "#48CCF5", "id": "Operation Marketgarden Wounded Battle Bulge", "label": "Operation Marketgarden Wounded Battle Bulge", "shape": "dot"}, {"color": "#0F92A9", "id": "Highland Park", "label": "Highland Park", "shape": "dot"}, {"color": "#0F92A9", "id": "Bizarre Set Reasons", "label": "Bizarre Set Reasons", "shape": "dot"}, {"color": "#480DD4", "id": "Decision Adele", "label": "Decision Adele", "shape": "dot"}, {"color": "#480DD4", "id": "Bbc Radio", "label": "Bbc Radio", "shape": "dot"}, {"color": "#3A25FF", "id": "Former Nazi Guard", "label": "Former Nazi Guard", "shape": "dot"}, {"color": "#3A25FF", "id": "Germany", "label": "Germany", "shape": "dot"}, {"color": "#480DD4", "id": "Ben", "label": "Ben", "shape": "dot"}, {"color": "#480DD4", "id": "Yearold Son", "label": "Yearold Son", "shape": "dot"}, {"color": "#480DD4", "id": "Kendrick Lamar", "label": "Kendrick Lamar", "shape": "dot"}, {"color": "#480DD4", "id": "Glastonbury Festival Call Womens Rights", "label": "Glastonbury Festival Call Womens Rights", "shape": "dot"}, {"color": "#480DD4", "id": "Womens Constitutional Protection Abortion", "label": "Womens Constitutional Protection Abortion", "shape": "dot"}, {"color": "#480DD4", "id": "Shiloh Joliepitt Dances", "label": "Shiloh Joliepitt Dances", "shape": "dot"}, {"color": "#480DD4", "id": "Cat Viral Studio Clip Daughter", "label": "Cat Viral Studio Clip Daughter", "shape": "dot"}, {"color": "#48CCF5", "id": "Uvalde Texas Police", "label": "Uvalde Texas Police", "shape": "dot"}, {"color": "#48CCF5", "id": "Open Classroom Door", "label": "Open Classroom Door", "shape": "dot"}, {"color": "#0F92A9", "id": "Herschel", "label": "Herschel", "shape": "dot"}, {"color": "#0F92A9", "id": "Absent Dads", "label": "Absent Dads", "shape": "dot"}, {"color": "#48CCF5", "id": "Jeff Bridges", "label": "Jeff Bridges", "shape": "dot"}, {"color": "#48CCF5", "id": "Powerful Lessons Cancer Covid Bouts", "label": "Powerful Lessons Cancer Covid Bouts", "shape": "dot"}, {"color": "#0F92A9", "id": "Former President Donald", "label": "Former President Donald", "shape": "dot"}, {"color": "#0F92A9", "id": "Fault", "label": "Fault", "shape": "dot"}, {"color": "#480DD4", "id": "Two Glowed Red Carpet", "label": "Two Glowed Red Carpet", "shape": "dot"}, {"color": "#480DD4", "id": "Two Years", "label": "Two Years", "shape": "dot"}, {"color": "#0F92A9", "id": "Pete Buttigieg", "label": "Pete Buttigieg", "shape": "dot"}, {"color": "#0F92A9", "id": "Door Solution Mass Shootings Definition", "label": "Door Solution Mass Shootings Definition", "shape": "dot"}, {"color": "#48CCF5", "id": "Dave Chappelle", "label": "Dave Chappelle", "shape": "dot"}, {"color": "#480DD4", "id": "Fitting Goodbye", "label": "Fitting Goodbye", "shape": "dot"}, {"color": "#480DD4", "id": "Kim Kardashian", "label": "Kim Kardashian", "shape": "dot"}, {"color": "#480DD4", "id": "Pete Davidsons", "label": "Pete Davidsons", "shape": "dot"}, {"color": "#48CCF5", "id": "Michael Avenatti", "label": "Michael Avenatti", "shape": "dot"}, {"color": "#48CCF5", "id": "Thousands Dollars Book Proceeds", "label": "Thousands Dollars Book Proceeds", "shape": "dot"}, {"color": "#48CCF5", "id": "Four Years Prison Cheating Client", "label": "Four Years Prison Cheating Client", "shape": "dot"}, {"color": "#480DD4", "id": "Smith Chris Rock Reconcile Oscars", "label": "Smith Chris Rock Reconcile Oscars", "shape": "dot"}, {"color": "#480DD4", "id": "Pinkett Smith", "label": "Pinkett Smith", "shape": "dot"}, {"color": "#0F92A9", "id": "Adam Kinzinger", "label": "Adam Kinzinger", "shape": "dot"}, {"color": "#0F92A9", "id": "Gun Age Limits", "label": "Gun Age Limits", "shape": "dot"}, {"color": "#0F92A9", "id": "Uvalde Memorial Shame Abbott Crowd", "label": "Uvalde Memorial Shame Abbott Crowd", "shape": "dot"}, {"color": "#0F92A9", "id": "Bidens School Children", "label": "Bidens School Children", "shape": "dot"}, {"color": "#48CCF5", "id": "Netflix Coceo", "label": "Netflix Coceo", "shape": "dot"}, {"color": "#0F92A9", "id": "Brian Kemp", "label": "Brian Kemp", "shape": "dot"}, {"color": "#0F92A9", "id": "Gop Nomination", "label": "Gop Nomination", "shape": "dot"}, {"color": "#0F92A9", "id": "Decision Perverse Illogical Supreme Court", "label": "Decision Perverse Illogical Supreme Court", "shape": "dot"}, {"color": "#0F92A9", "id": "Dissent Shinn V Ramirez", "label": "Dissent Shinn V Ramirez", "shape": "dot"}, {"color": "#48CCF5", "id": "Americans", "label": "Americans", "shape": "dot"}, {"color": "#48CCF5", "id": "Former Us Marine", "label": "Former Us Marine", "shape": "dot"}, {"color": "#480DD4", "id": "Sebastian Stan", "label": "Sebastian Stan", "shape": "dot"}, {"color": "#480DD4", "id": "Musk", "label": "Musk", "shape": "dot"}, {"color": "#46D4AC", "id": "John Legend", "label": "John Legend", "shape": "dot"}, {"color": "#46D4AC", "id": "Brave Chrissy Teigen Sharing Pregnancy", "label": "Brave Chrissy Teigen Sharing Pregnancy", "shape": "dot"}, {"color": "#0F92A9", "id": "Obamacare Premium Hike Subsidy", "label": "Obamacare Premium Hike Subsidy", "shape": "dot"}, {"color": "#0F92A9", "id": "Millions", "label": "Millions", "shape": "dot"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "Best Shows", "label": "watch", "to": "Netflix"}, {"arrows": "to", "from": "Thousands", "label": "attend", "to": "Proud Boyssponsored Event"}, {"arrows": "to", "from": "Netanyahu", "label": "hold", "to": "Solid Lead Israeli Elections"}, {"arrows": "to", "from": "Orbit Earth Times", "label": "travel", "to": "Nearly Million Miles"}, {"arrows": "to", "from": "Moscow", "label": "escalate", "to": "War"}, {"arrows": "to", "from": "Fiona Barrels", "label": "impose", "to": "Curfew"}, {"arrows": "to", "from": "Family American", "label": "hold", "to": "Afghanistan"}, {"arrows": "to", "from": "Afghanistan", "label": "mark", "to": "Oneyear Anniversary"}, {"arrows": "to", "from": "Freed Taliban Prisoner Swap Mark", "label": "kidnap", "to": "Afghanistan"}, {"arrows": "to", "from": "First Wnba Title Chelsea Gray", "label": "name", "to": "Mvp Las Vegas"}, {"arrows": "to", "from": "Afghans", "label": "escape", "to": "Taliban"}, {"arrows": "to", "from": "Kim Kardashians", "label": "biochemist", "to": "Reality Star"}, {"arrows": "to", "from": "Democrats", "label": "nominate", "to": "Slated Face Former Cranston Mayor"}, {"arrows": "to", "from": "Nod Jfk Joe Biden", "label": "push", "to": "Moonshot Fight Cancer Biden Plans"}, {"arrows": "to", "from": "Ani Liu", "label": "disguise", "to": "Art Science Researchbased Artist"}, {"arrows": "to", "from": "Harry Styles", "label": "pay", "to": "Tribute"}, {"arrows": "to", "from": "Iranianmanufactured Drones", "label": "use", "to": "Ukraine"}, {"arrows": "to", "from": "Fuel Leak", "label": "ruin", "to": "Nasas"}, {"arrows": "to", "from": "Nasa", "label": "delay", "to": "Late Countdown"}, {"arrows": "to", "from": "Nasa", "label": "release", "to": "Images"}, {"arrows": "to", "from": "Republicans", "label": "ignore", "to": "Trumps"}, {"arrows": "to", "from": "Republicans", "label": "win", "to": "Control November Election"}, {"arrows": "to", "from": "Republicans", "label": "begin", "to": "Sour Aid"}, {"arrows": "to", "from": "Republicans", "label": "demand", "to": "Civility Strip"}, {"arrows": "to", "from": "Republicans", "label": "demand", "to": "Civil Rights"}, {"arrows": "to", "from": "Yung Gravy", "label": "bring", "to": "Addison Raes"}, {"arrows": "to", "from": "Months", "label": "continue", "to": "Flooring Weaponsgrade Titanium Russian Corporations"}, {"arrows": "to", "from": "Supreme Court", "label": "overturn", "to": "Roe"}, {"arrows": "to", "from": "Supreme Court", "label": "shakes", "to": "Nation Core Plans"}, {"arrows": "to", "from": "Markwayne Mullin", "label": "win", "to": "Oklahoma Republican Primary Succeed Gop"}, {"arrows": "to", "from": "Markwayne Mullin", "label": "win", "to": "Supporter"}, {"arrows": "to", "from": "Irs", "label": "launch", "to": "Safety Review"}, {"arrows": "to", "from": "Andrew Garfield", "label": "confirm", "to": "Method"}, {"arrows": "to", "from": "Russia", "label": "begin", "to": "War Russian Invasion Ukraine"}, {"arrows": "to", "from": "Russia", "label": "tell", "to": "Cnn"}, {"arrows": "to", "from": "Police File", "label": "accuse", "to": "Khan"}, {"arrows": "to", "from": "Mitch Mcconnell", "label": "give", "to": "Forecast Gop"}, {"arrows": "to", "from": "Trump Org Cfo", "label": "plead", "to": "Guilty Testify Company"}, {"arrows": "to", "from": "Trump Org Cfo", "label": "plead", "to": "Allen Weisselberg"}, {"arrows": "to", "from": "Nba", "label": "host", "to": "Election Day Games Effort Increase"}, {"arrows": "to", "from": "Nba", "label": "host", "to": "Living States Strict Voter Suppression"}, {"arrows": "to", "from": "Iran", "label": "deny", "to": "Involvement Justifies"}, {"arrows": "to", "from": "Whose Interests", "label": "defend", "to": "Congress"}, {"arrows": "to", "from": "Shocking Fish Dieoff", "label": "send", "to": "Poland"}, {"arrows": "to", "from": "New York Citys Wastewater Weeks", "label": "identify", "to": "North City"}, {"arrows": "to", "from": "Joe Biden", "label": "win", "to": "Mount Doubts"}, {"arrows": "to", "from": "Joe Biden", "label": "suspend", "to": "Program"}, {"arrows": "to", "from": "Joe Biden", "label": "suspend", "to": "First Day Office"}, {"arrows": "to", "from": "Jayzs American Gangster Album American", "label": "tell", "to": "Jimmy Fallon"}, {"arrows": "to", "from": "Jayz Poem", "label": "end", "to": "Films Companion Album"}, {"arrows": "to", "from": "Eastern Kentucky", "label": "brace", "to": "Storms"}, {"arrows": "to", "from": "Hbo Max", "label": "leave", "to": "Viewers"}, {"arrows": "to", "from": "Hbo Max", "label": "leave", "to": "Subscribers"}, {"arrows": "to", "from": "Paul Pelosi", "label": "plead", "to": "Guilty Dui Charges"}, {"arrows": "to", "from": "Lorne Michaels", "label": "rumor", "to": "Departure"}, {"arrows": "to", "from": "Beyonc", "label": "share", "to": "Rare Glimpse Kids"}, {"arrows": "to", "from": "Chris Cuomo", "label": "return", "to": "Cable News"}, {"arrows": "to", "from": "Customs Agent Demanding Season Return", "label": "play", "to": "Eddie Munson"}, {"arrows": "to", "from": "Jackie Robinson Museum", "label": "open", "to": "Years"}, {"arrows": "to", "from": "Steve Bannon", "label": "call", "to": "Shock Troops"}, {"arrows": "to", "from": "Steve Bannon", "label": "call", "to": "Incendiary Rhetoric Nation Days Contempt"}, {"arrows": "to", "from": "Mira Sorvino", "label": "offer", "to": "Sweet Tribute Actor Dad Paul"}, {"arrows": "to", "from": "Dr Caitlin Bernard", "label": "list", "to": "Website Militant Antiabortion Group Ties"}, {"arrows": "to", "from": "July Acclaimed Concert", "label": "barbra", "to": "New York"}, {"arrows": "to", "from": "Us Births", "label": "pay", "to": "Medicaid Statefederal Health Insurance Program"}, {"arrows": "to", "from": "Gop", "label": "rival", "to": "New Jersey Roots"}, {"arrows": "to", "from": "Texas", "label": "sue", "to": "Biden Administration"}, {"arrows": "to", "from": "Cnn", "label": "report", "to": "Former President"}, {"arrows": "to", "from": "Cnn", "label": "report", "to": "Bombshell Testimony"}, {"arrows": "to", "from": "Hundreds Families", "label": "leave", "to": "Thousands"}, {"arrows": "to", "from": "Dee Williams", "label": "offer", "to": "Condolences Actors Family"}, {"arrows": "to", "from": "Bradford Freeman", "label": "fight", "to": "Operation Marketgarden Wounded Battle Bulge"}, {"arrows": "to", "from": "Highland Park", "label": "shoot", "to": "Bizarre Set Reasons"}, {"arrows": "to", "from": "Decision Adele", "label": "tell", "to": "Bbc Radio"}, {"arrows": "to", "from": "Former Nazi Guard", "label": "jail", "to": "Germany"}, {"arrows": "to", "from": "Ben", "label": "affleck", "to": "Yearold Son"}, {"arrows": "to", "from": "Kendrick Lamar", "label": "close", "to": "Glastonbury Festival Call Womens Rights"}, {"arrows": "to", "from": "Kendrick Lamar", "label": "close", "to": "Womens Constitutional Protection Abortion"}, {"arrows": "to", "from": "Shiloh Joliepitt Dances", "label": "doja", "to": "Cat Viral Studio Clip Daughter"}, {"arrows": "to", "from": "Uvalde Texas Police", "label": "attempt", "to": "Open Classroom Door"}, {"arrows": "to", "from": "Herschel", "label": "disparage", "to": "Absent Dads"}, {"arrows": "to", "from": "Jeff Bridges", "label": "share", "to": "Powerful Lessons Cancer Covid Bouts"}, {"arrows": "to", "from": "Former President Donald", "label": "trump", "to": "Fault"}, {"arrows": "to", "from": "Two Glowed Red Carpet", "label": "out", "to": "Two Years"}, {"arrows": "to", "from": "Pete Buttigieg", "label": "call", "to": "Door Solution Mass Shootings Definition"}, {"arrows": "to", "from": "Dave Chappelle", "label": "reveal", "to": "Fitting Goodbye"}, {"arrows": "to", "from": "Kim Kardashian", "label": "discuss", "to": "Pete Davidsons"}, {"arrows": "to", "from": "Michael Avenatti", "label": "sentence", "to": "Years"}, {"arrows": "to", "from": "Michael Avenatti", "label": "sentence", "to": "Thousands Dollars Book Proceeds"}, {"arrows": "to", "from": "Michael Avenatti", "label": "sentence", "to": "Four Years Prison Cheating Client"}, {"arrows": "to", "from": "Smith Chris Rock Reconcile Oscars", "label": "slap", "to": "Pinkett Smith"}, {"arrows": "to", "from": "Adam Kinzinger", "label": "call", "to": "Gun Age Limits"}, {"arrows": "to", "from": "Uvalde Memorial Shame Abbott Crowd", "label": "arrive", "to": "Bidens School Children"}, {"arrows": "to", "from": "Netflix Coceo", "label": "back", "to": "Dave Chappelle"}, {"arrows": "to", "from": "Brian Kemp", "label": "win", "to": "Gop Nomination"}, {"arrows": "to", "from": "Decision Perverse Illogical Supreme Court", "label": "write", "to": "Dissent Shinn V Ramirez"}, {"arrows": "to", "from": "Americans", "label": "reed", "to": "Former Us Marine"}, {"arrows": "to", "from": "Sebastian Stan", "label": "shade", "to": "Musk"}, {"arrows": "to", "from": "John Legend", "label": "praise", "to": "Brave Chrissy Teigen Sharing Pregnancy"}, {"arrows": "to", "from": "Obamacare Premium Hike Subsidy", "label": "boost", "to": "Millions"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": true,
+        "filter": [
+            "physics"
+        ]
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "forceAtlas2Based": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.01,
+            "damping": 0.4,
+            "gravitationalConstant": -50,
+            "springConstant": 0.08,
+            "springLength": 100
+        },
+        "solver": "forceAtlas2Based",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+                  // if this network requires displaying the configure window,
+                  // put it in its div
+                  options.configure["container"] = document.getElementById("config");
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+                      network.on("stabilizationProgress", function(params) {
+                          document.getElementById('loadingBar').removeAttribute("style");
+                          var maxWidth = 496;
+                          var minWidth = 20;
+                          var widthFactor = params.iterations/params.total;
+                          var width = Math.max(minWidth,maxWidth * widthFactor);
+                          document.getElementById('bar').style.width = width + 'px';
+                          document.getElementById('text').innerHTML = Math.round(widthFactor*100) + '%';
+                      });
+                      network.once("stabilizationIterationsDone", function() {
+                          document.getElementById('text').innerHTML = '100%';
+                          document.getElementById('bar').style.width = '496px';
+                          document.getElementById('loadingBar').style.opacity = 0;
+                          // really clean the dom element
+                          setTimeout(function () {document.getElementById('loadingBar').style.display = 'none';}, 500);
+                      });
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
